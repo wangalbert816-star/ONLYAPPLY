@@ -12,6 +12,7 @@ import "./ChancesPage.css";
 
 const EMPTY_INPUT: ChancesInput = {
   gpa: "",
+  majorPrimary: "",
   testMode: "sat",
   satScore: "",
   actScore: "",
@@ -460,10 +461,10 @@ export function ChancesPage({ open, onClose, onBookConsult }: Props) {
     setResult(null);
     setError(null);
     setLoading(false);
-    prevInputRef.current = `${EMPTY_INPUT.gpa}|${EMPTY_INPUT.testMode}|${EMPTY_INPUT.satScore}|${EMPTY_INPUT.actScore}`;
+    prevInputRef.current = `${EMPTY_INPUT.gpa}|${EMPTY_INPUT.majorPrimary}|${EMPTY_INPUT.testMode}|${EMPTY_INPUT.satScore}|${EMPTY_INPUT.actScore}`;
   }, [open]);
 
-  const inputFingerprint = `${input.gpa}|${input.testMode}|${input.satScore}|${input.actScore}`;
+  const inputFingerprint = `${input.gpa}|${input.majorPrimary}|${input.testMode}|${input.satScore}|${input.actScore}`;
 
   useEffect(() => {
     if (prevInputRef.current === inputFingerprint) return;
@@ -592,6 +593,15 @@ export function ChancesPage({ open, onClose, onBookConsult }: Props) {
                     value={input.gpa}
                     onChange={(e) => setInput((p) => ({ ...p, gpa: e.target.value }))}
                     placeholder="3.7"
+                  />
+                </label>
+                <label className="chances-field">
+                  <span>{t("chances.majorLabel")}</span>
+                  <input
+                    type="text"
+                    value={input.majorPrimary}
+                    onChange={(e) => setInput((p) => ({ ...p, majorPrimary: e.target.value }))}
+                    placeholder={t("chances.majorPlaceholder")}
                   />
                 </label>
                 {input.testMode === "sat" ? (

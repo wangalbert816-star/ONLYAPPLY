@@ -4,6 +4,7 @@ export type ChancesTestMode = "sat" | "act";
 
 export type ChancesInput = {
   gpa: string;
+  majorPrimary: string;
   testMode: ChancesTestMode;
   satScore: string;
   actScore: string;
@@ -67,6 +68,7 @@ export async function evaluateChances(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       gpa: input.gpa,
+      majorPrimary: input.majorPrimary,
       testMode: input.testMode,
       satScore: input.testMode === "sat" ? input.satScore : "",
       actScore: input.testMode === "act" ? input.actScore : "",

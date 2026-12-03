@@ -811,6 +811,21 @@ check("chances: Harvard reach for moderate profile", () => {
   if (hu.tier !== "reach") throw new Error(JSON.stringify(hu));
 });
 
+check("chances: intended major applies selective-major tiering", () => {
+  const blank = evaluateChances(
+    { gpa: "3.95", testing: "will_submit", satScore: "1550" },
+    ["Carnegie Mellon University"],
+  ).schools[0];
+  const cs = evaluateChances(
+    { gpa: "3.95", testing: "will_submit", satScore: "1550", majorPrimary: "Computer Science" },
+    ["Carnegie Mellon University"],
+  ).schools[0];
+  if (blank?.tier !== "match") throw new Error(`expected general match baseline: ${JSON.stringify(blank)}`);
+  if (cs?.tier !== "reach" || !cs.flags?.includes("major_selective")) {
+    throw new Error(`expected CS selective-major reach: ${JSON.stringify(cs)}`);
+  }
+});
+
 check("chances: search returns stats-table schools only", () => {
   const hits = searchAdmitStatsSchools("florida", 5);
   if (!hits.some((h) => h.school.includes("Florida"))) throw new Error(JSON.stringify(hits));
