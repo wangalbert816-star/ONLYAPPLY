@@ -1,9 +1,11 @@
 import { apiUrl } from "./apiBase";
 
 export type ChancesTestMode = "sat" | "act";
+export type ChancesApplicantIdentity = "domestic" | "intl";
 
 export type ChancesInput = {
   gpa: string;
+  applicantIdentity: ChancesApplicantIdentity;
   testMode: ChancesTestMode;
   satScore: string;
   actScore: string;
@@ -67,6 +69,7 @@ export async function evaluateChances(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       gpa: input.gpa,
+      applicantIdentity: input.applicantIdentity,
       testMode: input.testMode,
       satScore: input.testMode === "sat" ? input.satScore : "",
       actScore: input.testMode === "act" ? input.actScore : "",
