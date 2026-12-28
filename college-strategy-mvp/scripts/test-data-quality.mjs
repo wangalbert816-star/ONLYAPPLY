@@ -811,6 +811,25 @@ check("chances: Harvard reach for moderate profile", () => {
   if (hu.tier !== "reach") throw new Error(JSON.stringify(hu));
 });
 
+check("chances: international identity applies stricter stats gap", () => {
+  const domestic = evaluateChances(
+    { gpa: "3.85", applicantIdentity: "domestic", testMode: "sat", satScore: "1450" },
+    ["University of Wisconsin-Madison"],
+  ).schools[0];
+  const intl = evaluateChances(
+    { gpa: "3.85", applicantIdentity: "intl", testMode: "sat", satScore: "1450" },
+    ["University of Wisconsin-Madison"],
+  ).schools[0];
+  if (!domestic?.inTable || !intl?.inTable) throw new Error("Wisconsin not in table");
+  if (!intl.flags?.includes("intl_stricter")) throw new Error(JSON.stringify(intl));
+  if (!Number.isFinite(domestic.engineGap) || !Number.isFinite(intl.engineGap)) {
+    throw new Error(`missing gap domestic=${domestic.engineGap} intl=${intl.engineGap}`);
+  }
+  if (intl.engineGap <= domestic.engineGap) {
+    throw new Error(`expected stricter intl gap: domestic=${domestic.engineGap} intl=${intl.engineGap}`);
+  }
+});
+
 check("chances: search returns stats-table schools only", () => {
   const hits = searchAdmitStatsSchools("florida", 5);
   if (!hits.some((h) => h.school.includes("Florida"))) throw new Error(JSON.stringify(hits));

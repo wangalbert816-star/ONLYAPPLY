@@ -12,6 +12,7 @@ import "./ChancesPage.css";
 
 const EMPTY_INPUT: ChancesInput = {
   gpa: "",
+  applicantIdentity: "domestic",
   testMode: "sat",
   satScore: "",
   actScore: "",
@@ -400,7 +401,9 @@ export function ChancesPage({ open, onClose, onBookConsult }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ChancesEvaluateResponse | null>(null);
   const evaluateSeqRef = useRef(0);
-  const prevInputRef = useRef(`${EMPTY_INPUT.gpa}|${EMPTY_INPUT.testMode}|${EMPTY_INPUT.satScore}|${EMPTY_INPUT.actScore}`);
+  const prevInputRef = useRef(
+    `${EMPTY_INPUT.gpa}|${EMPTY_INPUT.applicantIdentity}|${EMPTY_INPUT.testMode}|${EMPTY_INPUT.satScore}|${EMPTY_INPUT.actScore}`,
+  );
 
   const chartSchools = useMemo(
     () => chartSchoolsForSelection(selectedSchools, result?.schools),
@@ -460,10 +463,10 @@ export function ChancesPage({ open, onClose, onBookConsult }: Props) {
     setResult(null);
     setError(null);
     setLoading(false);
-    prevInputRef.current = `${EMPTY_INPUT.gpa}|${EMPTY_INPUT.testMode}|${EMPTY_INPUT.satScore}|${EMPTY_INPUT.actScore}`;
+    prevInputRef.current = `${EMPTY_INPUT.gpa}|${EMPTY_INPUT.applicantIdentity}|${EMPTY_INPUT.testMode}|${EMPTY_INPUT.satScore}|${EMPTY_INPUT.actScore}`;
   }, [open]);
 
-  const inputFingerprint = `${input.gpa}|${input.testMode}|${input.satScore}|${input.actScore}`;
+  const inputFingerprint = `${input.gpa}|${input.applicantIdentity}|${input.testMode}|${input.satScore}|${input.actScore}`;
 
   useEffect(() => {
     if (prevInputRef.current === inputFingerprint) return;
@@ -594,6 +597,25 @@ export function ChancesPage({ open, onClose, onBookConsult }: Props) {
                     placeholder="3.7"
                   />
                 </label>
+                <div className="chances-field">
+                  <span>{t("chances.identityLabel")}</span>
+                  <div className="chances-test-toggle">
+                    <button
+                      type="button"
+                      className={input.applicantIdentity === "domestic" ? "is-active" : ""}
+                      onClick={() => setInput((p) => ({ ...p, applicantIdentity: "domestic" }))}
+                    >
+                      {t("chances.identityDomestic")}
+                    </button>
+                    <button
+                      type="button"
+                      className={input.applicantIdentity === "intl" ? "is-active" : ""}
+                      onClick={() => setInput((p) => ({ ...p, applicantIdentity: "intl" }))}
+                    >
+                      {t("chances.identityIntl")}
+                    </button>
+                  </div>
+                </div>
                 {input.testMode === "sat" ? (
                   <label className="chances-field">
                     <span>{t("chances.satLabel")}</span>
